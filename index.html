@@ -186,9 +186,9 @@ html.no-lens .lens .tx,html.no-lens .lens .n{opacity:1;transform:none}
 .pack .when,.party .when{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-top:-10px}
 
 /* ---------- Pakete als Bildkarten ---------- */
-.pc-switch{display:inline-flex;border:1px solid #333;padding:3px;gap:3px;margin-bottom:20px;max-width:100%}
-.pc-switch button{font:inherit;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);background:none;border:0;padding:10px 14px;cursor:pointer;white-space:nowrap}
-.pc-switch button[aria-pressed="true"]{background:var(--ink);color:#000}
+.pc-hint{font-size:15px;color:var(--ink);margin:0 0 12px}.pc-switch{display:flex;border:2px solid var(--ink);padding:4px;gap:4px;margin-bottom:28px;width:100%}
+.pc-switch button{flex:1;font:inherit;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:#161616;border:1px solid #3a3a3a;padding:16px 12px;cursor:pointer;white-space:nowrap;transition:background .15s}.pc-switch button:hover{background:#262626}
+.pc-switch button[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink)}.pc-switch button[aria-pressed="true"]::before{content:"✓ "}
 .pc-switch button:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 .pc-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .pc-card{display:flex;flex-direction:column;background:var(--raise);border:1px solid var(--line);min-width:0}
@@ -229,8 +229,8 @@ section.alt .flex-bar{border-color:#2a2a2a}
   .pc-card{display:flex}
   .pc-card figure{aspect-ratio:2/1;min-height:0;height:auto}
   .pc-in{padding:16px 16px 18px}
-  .pc-switch{display:flex}
-  .pc-switch button{flex:1;padding:10px 6px;font-size:11px;letter-spacing:.06em}
+  .pc-switch{display:grid;grid-template-columns:1fr 1fr}
+  .pc-switch button{padding:14px 6px;font-size:12px;letter-spacing:.05em;white-space:normal}
 }
 .flex-bar{margin-top:18px;border:1px solid var(--line);padding:clamp(18px,2vw,24px) clamp(22px,2.2vw,28px);display:flex;justify-content:space-between;align-items:center;gap:18px 32px;flex-wrap:wrap}
 .flex-bar .fb-text{display:flex;flex-direction:column;gap:5px;max-width:70ch}
@@ -504,6 +504,7 @@ section.alt .flex-bar{border-color:#2a2a2a}
 
 <section class="bleed rise alt">
   <p class="label" data-de="Pakete">Packages</p>
+  <p class="pc-hint" data-de="Wählen Sie zuerst, was Sie brauchen. Die Preise unten passen sich an.">First choose what you need. The prices below adjust accordingly.</p>
   <div class="pc-switch" role="group" aria-label="Package type">
     <button type="button" aria-pressed="true" data-m="0" data-de="Foto + Video · eine Person">Photo + video · one person</button><button type="button" aria-pressed="false" data-m="1" data-de="Nur Foto">Photo only</button><button type="button" aria-pressed="false" data-m="2" data-de="Nur Video">Video only</button><button type="button" aria-pressed="false" data-m="3" data-de="Team · zwei Personen">Team · two people</button>
   </div>

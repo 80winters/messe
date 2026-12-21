@@ -189,9 +189,9 @@ html.no-lens .lens .tx,html.no-lens .lens .n{opacity:1;transform:none}
 .pack .when,.party .when{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-top:-10px}
 
 /* ---------- Pakete als Bildkarten ---------- */
-.pc-switch{display:inline-flex;border:1px solid #333;padding:3px;gap:3px;margin-bottom:20px;max-width:100%}
-.pc-switch button{font:inherit;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);background:none;border:0;padding:10px 14px;cursor:pointer;white-space:nowrap}
-.pc-switch button[aria-pressed="true"]{background:var(--ink);color:#000}
+.pc-hint{font-size:15px;color:var(--ink);margin:0 0 12px}.pc-switch{display:flex;border:2px solid var(--ink);padding:4px;gap:4px;margin-bottom:28px;width:100%}
+.pc-switch button{flex:1;font:inherit;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:#161616;border:1px solid #3a3a3a;padding:16px 12px;cursor:pointer;white-space:nowrap;transition:background .15s}.pc-switch button:hover{background:#262626}
+.pc-switch button[aria-pressed="true"]{background:var(--ink);color:#000;border-color:var(--ink)}.pc-switch button[aria-pressed="true"]::before{content:"✓ "}
 .pc-switch button:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 .pc-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .pc-card{display:flex;flex-direction:column;background:var(--raise);border:1px solid var(--line);min-width:0}
@@ -232,8 +232,8 @@ section.alt .flex-bar{border-color:#2a2a2a}
   .pc-card{display:flex}
   .pc-card figure{aspect-ratio:2/1;min-height:0;height:auto}
   .pc-in{padding:16px 16px 18px}
-  .pc-switch{display:flex}
-  .pc-switch button{flex:1;padding:10px 6px;font-size:11px;letter-spacing:.06em}
+  .pc-switch{display:grid;grid-template-columns:1fr 1fr}
+  .pc-switch button{padding:14px 6px;font-size:12px;letter-spacing:.05em;white-space:normal}
 }
 .flex-bar{margin-top:18px;border:1px solid var(--line);padding:clamp(18px,2vw,24px) clamp(22px,2.2vw,28px);display:flex;justify-content:space-between;align-items:center;gap:18px 32px;flex-wrap:wrap}
 .flex-bar .fb-text{display:flex;flex-direction:column;gap:5px;max-width:70ch}
@@ -447,7 +447,7 @@ section.alt .flex-bar{border-color:#2a2a2a}
       <span data-de="Video &amp; Reels">Video &amp; reels</span>
       <span data-de="Erstes Material am selben Tag">First material the same day</span>
     </div>
-    <a class="cta" href="#booking" data-de="Jetzt anfragen">Get in touch</a>
+    <a class="cta" href="#booking" data-de="Termin auf der BAU buchen">Book a slot at BAU</a>
   </div>
 </section>
 
@@ -501,13 +501,14 @@ section.alt .flex-bar{border-color:#2a2a2a}
     </div>
   </div>
   <a class="jump" href="#booking">
-    <span class="jt" data-de="Planen Sie Ihre nächste Messe mit uns.">Planning your next trade show?</span>
-    <span class="ja" data-de="Per Anruf oder Mail anfragen">Request by phone or email</span>
+    <span class="jt" data-de="Wir sind alle fünf Tage vor Ort, 11.–15. Januar 2027.">We are on site all five days, 11–15 January 2027.</span>
+    <span class="ja" data-de="Termin buchen oder anfragen">Book or request a slot</span>
   </a>
 </section>
 
 <section class="bleed rise alt">
   <p class="label" data-de="Pakete">Packages</p>
+  <p class="pc-hint" data-de="Wählen Sie zuerst, was Sie brauchen. Die Preise unten passen sich an.">First choose what you need. The prices below adjust accordingly.</p>
   <div class="pc-switch" role="group" aria-label="Package type">
     <button type="button" aria-pressed="true" data-m="0" data-de="Foto + Video · eine Person">Photo + video · one person</button><button type="button" aria-pressed="false" data-m="1" data-de="Nur Foto">Photo only</button><button type="button" aria-pressed="false" data-m="2" data-de="Nur Video">Video only</button><button type="button" aria-pressed="false" data-m="3" data-de="Team · zwei Personen">Team · two people</button>
   </div>
@@ -522,7 +523,7 @@ section.alt .flex-bar{border-color:#2a2a2a}
         <p class="pc-note" data-mode="1" data-de="Ihr Stand leer und aufgeräumt, bevor jemand darauf steht. Mind. 30 bearbeitete Bilder, die ersten direkt im Anschluss.">Your stand empty and clean, before anyone is on it. At least 30 edited images, the first ones right after the shoot.</p>
         <p class="pc-note" data-mode="2" data-de="Ihr Stand leer und aufgeräumt, bevor jemand darauf steht. Ein Reel (mind. 30 s), innerhalb von fünf Werktagen.">Your stand empty and clean, before anyone is on it. One reel (min. 30 s), within five working days.</p>
         <p class="pc-note" data-mode="3" data-de="Fotograf und Videograf parallel. Ihr Stand leer und aufgeräumt, bevor jemand darauf steht. Mind. 30 Bilder und ein Reel (mind. 30 s).">Photographer and videographer in parallel. Your stand empty and clean, before anyone is on it. At least 30 images and one reel (min. 30 s).</p>
-        <a class="book-link" href="mailto:richard@neverdaless.com?subject=BAU%202027%20%E2%80%93%20Empty%20stand" data-de="Anfragen">Request</a>
+        <a class="book-link" href="https://cal.com/neverdaless/stand-early" target="_blank" rel="noopener" data-de="Termin buchen">Book a slot</a>
       </div>
     </article>
     <article class="pc-card">
@@ -536,7 +537,7 @@ section.alt .flex-bar{border-color:#2a2a2a}
         <p class="pc-note" data-mode="1" data-de="Mind. 30 bearbeitete Bilder pro Stunde. Die ersten direkt im Anschluss.">At least 30 edited images per hour. The first ones right after the shoot.</p>
         <p class="pc-note" data-mode="2" data-de="Ein Reel (mind. 30 s) pro Stunde, innerhalb von fünf Werktagen.">One reel (min. 30 s) per hour, within five working days.</p>
         <p class="pc-note" data-mode="3" data-de="Fotograf und Videograf parallel. Mind. 30 Bilder und ein Reel (mind. 30 s) pro Stunde. Erste Bilder direkt im Anschluss.">Photographer and videographer in parallel. At least 30 images and one reel (min. 30 s) per hour. First images right after the shoot.</p>
-        <a class="book-link" href="mailto:richard@neverdaless.com?subject=BAU%202027%20%E2%80%93%201%20hour" data-de="Anfragen">Request</a>
+        <a class="book-link" href="https://cal.com/neverdaless/stand-1h" target="_blank" rel="noopener" data-de="Termin buchen">Book a slot</a>
       </div>
     </article>
     <article class="pc-card">
@@ -550,7 +551,7 @@ section.alt .flex-bar{border-color:#2a2a2a}
         <p class="pc-note" data-mode="1" data-de="Mind. 150 bearbeitete Bilder. Die ersten direkt im Anschluss, der Rest in 2 Werktagen.">At least 150 edited images. The first ones right after the shoot, the rest within 2 working days.</p>
         <p class="pc-note" data-mode="2" data-de="Short Recap (mind. 60 s) und 1 Reel, innerhalb von fünf Werktagen.">Short recap (min. 60 s) and 1 reel, within five working days.</p>
         <p class="pc-note" data-mode="3" data-de="Fotograf und Videograf parallel. Mind. 150 Bilder, Short Recap (mind. 60 s) und 1 Reel. Erste Bilder direkt im Anschluss.">Photographer and videographer in parallel. At least 150 images, short recap (min. 60 s) and 1 reel. First images right after the shoot.</p>
-        <a class="book-link" href="mailto:richard@neverdaless.com?subject=BAU%202027%20%E2%80%93%20Half%20day" data-de="Anfragen">Request</a>
+        <a class="book-link" href="https://cal.com/neverdaless/stand-half" target="_blank" rel="noopener" data-de="Termin buchen">Book a slot</a>
       </div>
     </article>
     <article class="pc-card">
@@ -564,7 +565,7 @@ section.alt .flex-bar{border-color:#2a2a2a}
         <p class="pc-note" data-mode="1" data-de="Mind. 300 bearbeitete Bilder. Die ersten direkt im Anschluss, der Rest in 3 Werktagen.">At least 300 edited images. The first ones right after the shoot, the rest within 3 working days.</p>
         <p class="pc-note" data-mode="2" data-de="Long Recap (mind. 120 s) und 2 Reels, innerhalb von fünf Werktagen.">Long recap (min. 120 s) and 2 reels, within five working days.</p>
         <p class="pc-note" data-mode="3" data-de="Fotograf und Videograf parallel. Mind. 300 Bilder, Long Recap (mind. 120 s) und 2 Reels. Erste Bilder direkt im Anschluss.">Photographer and videographer in parallel. At least 300 images, long recap (min. 120 s) and 2 reels. First images right after the shoot.</p>
-        <a class="book-link" href="mailto:richard@neverdaless.com?subject=BAU%202027%20%E2%80%93%20Full%20day" data-de="Anfragen">Request</a>
+        <a class="book-link" href="https://cal.com/neverdaless/stand-full" target="_blank" rel="noopener" data-de="Termin buchen">Book a slot</a>
       </div>
     </article>
     <article class="pc-card">
@@ -578,7 +579,7 @@ section.alt .flex-bar{border-color:#2a2a2a}
         <p class="pc-note" data-mode="1" data-de="Stimmung, Gäste, Reden, Gruppenbilder. Mind. 30 bearbeitete Bilder pro Stunde, die ersten am nächsten Morgen.">Atmosphere, guests, speeches, group shots. At least 30 edited images per hour, the first ones the next morning.</p>
         <p class="pc-note" data-mode="2" data-de="Stimmung, Gäste, Reden. Ein Reel (mind. 30 s) pro Stunde, innerhalb von fünf Werktagen.">Atmosphere, guests, speeches. One reel (min. 30 s) per hour, within five working days.</p>
         <p class="pc-note" data-mode="3" data-de="Fotograf und Videograf parallel. Stimmung, Gäste, Reden, Gruppenbilder. Mind. 30 Bilder und ein Reel (mind. 30 s) pro Stunde.">Photographer and videographer in parallel. Atmosphere, guests, speeches, group shots. At least 30 images and one reel (min. 30 s) per hour.</p>
-        <a class="book-link" href="mailto:richard@neverdaless.com?subject=BAU%202027%20%E2%80%93%20Stand%20party" data-de="Anfragen">Request</a>
+        <a class="book-link" href="https://cal.com/neverdaless/stand-party" target="_blank" rel="noopener" data-de="Termin buchen">Book a slot</a>
       </div>
     </article>
   </div>
@@ -589,9 +590,10 @@ section.alt .flex-bar{border-color:#2a2a2a}
   <p class="label" data-de="Anfrage &amp; Kontakt">Request &amp; contact</p>
   <div class="bk-grid">
     <div class="book">
-      <p class="sub" style="color:var(--ink-2);max-width:48ch" data-de="Sagen Sie uns, auf welcher Messe Sie ausstellen. Wir melden uns schnell mit einem Vorschlag.">Tell us which trade show you are exhibiting at, and we will get back to you quickly with a proposal.</p>
+      <p class="sub" style="color:var(--ink-2);max-width:48ch" data-de="Buchen Sie Ihren Termin auf der BAU direkt im Kalender. Bisher sind noch alle Zeiten frei. Lieber erst sprechen? Rufen Sie an oder schreiben Sie uns.">Book your slot at BAU directly in the calendar. All times are still available. Prefer to talk first? Call or send us an email.</p>
+      <a class="cta" href="https://cal.com/neverdaless" target="_blank" rel="noopener" data-de="Termin im Kalender buchen">Book in the calendar</a>
       <a class="cta" href="tel:+4917620766446" data-de="Anrufen">Call</a>
-      <a class="cta" href="mailto:richard@neverdaless.com?subject=Trade%20show%20request" data-de="Mail schreiben">Send an email</a>
+      <a class="cta" href="mailto:richard@neverdaless.com?subject=BAU%202027" data-de="Mail schreiben">Send an email</a>
     </div>
     <div class="solo" id="kontakt">
       <div class="pic"><img src="https://static.wixstatic.com/media/fe18f9_8ae311d345a8436ba054f29201dc0108~mv2.jpg/v1/fill/w_520,h_694,fp_0.54_0.31,q_85/file.jpg" alt="Richard Mathieu" loading="lazy"></div>
